@@ -228,7 +228,7 @@
         resize: vertical;
       }
       label.field-label { display: block; font-weight: 700; margin: 1.25rem 0 0.4rem; }
-      input[type="text"] {
+      input[type="text"], input[type="email"] {
         font: inherit;
         /* Explicit size, held at 16px+: iOS Safari auto-zooms into any field
            rendered smaller than 16px on focus. */
@@ -308,7 +308,7 @@
         <ol class="steps">
           <li><strong>Take the assessment.</strong> Fourteen questions, three minutes, no account and nothing to buy. Your answers are scored by a fixed method — the same method for every man — across what you have built, what you want next, and where you honestly stand with these tools.</li>
           <li><strong>Read your report.</strong> Your profile, your top strength <em>with the evidence from your own answers</em>, the one gap we'd be doing you a disservice to hide, and your first practical step for this week. Delivered by email, because it's written to be kept, not glanced at.</li>
-          <li><strong>Read (or watch) the briefing.</strong> <em>The New Advantage</em> — a full briefing on what is actually changing, why experience appreciates in this era, and the skills worth building over the next twelve months. Free, in PDF and video. It is written to be the place where the full picture comes together. It asks nothing of you.</li>
+          <li><strong>Read the briefing.</strong> <em>The New Advantage</em> — a full briefing on what is actually changing, why experience appreciates in this era, and the skills worth building over the next twelve months. Free, in PDF. It is written to be the place where the full picture comes together. It asks nothing of you.</li>
           <li><strong>Decide about the sprint — in your own time.</strong> For men who want to build the capability with guidance, there is a four-week founding sprint (below). It will be there after you've thought it over. Nothing on this page expires.</li>
         </ol>
       </section>
@@ -349,7 +349,7 @@
         <p>A briefing, written the way briefings used to be written: it assumes an intelligent reader and brings him something worth his attention.</p>
         <p>Inside: what is actually changing in the economy (and what is merely noise) · why experience <em>appreciates</em> as production gets cheap · five ways AI multiplies existing expertise · ten practical applications for business and for life · the four-stage, twelve-month skills sequence · and a personal roadmap that starts from where you are — this week, this month, this quarter, this year.</p>
         <p>It makes no promises about money. It makes one promise it can keep: you will finish it clearer than you started.</p>
-        <p class="included">Included free with your assessment report — PDF + video</p>
+        <p class="included">Included free with your assessment report — PDF</p>
       </section>
 
       <hr class="rule" />
@@ -357,7 +357,7 @@
       <!-- THE ASSESSMENT -->
       <section id="assessment" aria-labelledby="assessment-h">
         <h2 id="assessment-h">The Next Chapter Assessment</h2>
-        <p class="small" style="text-transform:none">How ready are you for the next era of opportunity? Fourteen questions, one at a time. This page saves nothing — your answers stay in this browser tab unless you choose to email them to request your report.</p>
+        <p class="small" style="text-transform:none">How ready are you for the next era of opportunity? Fourteen questions, one at a time. Your answers stay in this browser tab unless you choose to request your report at the end. Nothing is sent anywhere before that.</p>
 
         <div class="quiz-panel">
           <!-- Start screen -->
@@ -407,15 +407,31 @@
 
             <!-- REPORT REQUEST BY EMAIL (twin flow) -->
             <div class="step-block">
-              <h3>Request your full report by email</h3>
-              <p>Your full report and the free briefing PDF (<em>The New Advantage</em>) are delivered by email. Here is exactly how, because it matters: <strong>this page saves nothing.</strong> Nothing you enter here is sent or stored anywhere — not by this page, not by us. The request happens only when <em>you</em> send the email below, from your own email app. That email is the record your report is assembled from.</p>
-              <label class="field-label" for="first-name">Your first name <span class="small">(optional — used only inside the email you send)</span></label>
-              <input type="text" id="first-name" autocomplete="given-name" placeholder="First name" />
+              <h3>Request your full report</h3>
+              <p>Your full report and the free briefing PDF, <em>The New Advantage</em>, arrive by email. Enter your email below and press the button — that sends me your answers and your results, and your report is built from them. Nothing is sent before you press it. If you would rather send the request yourself, the email route underneath stays open.</p>
+              <form id="report-form" action="https://formspree.io/f/mrpkllkz" method="POST">
+                <label class="field-label" for="form-name">Your first name <span class="small">(optional)</span></label>
+                <input type="text" id="form-name" name="first_name" autocomplete="given-name" placeholder="First name" />
+                <label class="field-label" for="form-email">Your email</label>
+                <input type="email" id="form-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+                <label class="field-label" style="font-weight:400"><input type="checkbox" name="marketing_consent" value="yes" /> Also email me about the sprint and related offers. <span class="small">Optional — your report comes either way.</span></label>
+                <input type="hidden" name="_subject" id="form-subject" value="My report request" />
+                <input type="hidden" name="ref" id="form-ref" value="" />
+                <input type="hidden" name="profile" id="form-profile" value="" />
+                <input type="hidden" name="request" id="form-request" value="" />
+                <div class="cta-row">
+                  <button type="submit" class="btn" id="form-btn">Send my report request</button>
+                  <span class="copy-status" id="form-status" role="status"></span>
+                </div>
+                <p class="small">One email, with your report and the briefing PDF. No account, nothing to buy here — and you can ask me to delete your answers at any time by replying to that email.</p>
+              </form>
+              <label class="field-label" for="first-name">Prefer to send it yourself?</label>
+              <p class="small">This route still works. The button opens your email app with the request already written, addressed to john8ade@gmail.com, your answers and results inside it. You can read every word before sending, and nothing happens until you press send in your email app.</p>
+              <input type="text" id="first-name" autocomplete="given-name" placeholder="First name" aria-label="Your first name (optional — used only inside the email you send)" />
               <div class="cta-row">
-                <button type="button" class="btn" id="mailto-btn">Open my email app — request my report</button>
+                <button type="button" class="btn btn-secondary" id="mailto-btn">Open my email app — request my report</button>
                 <span class="copy-status" id="mailto-status" role="status"></span>
               </div>
-              <p class="small">The button opens your email app with the request already written — addressed to john8ade@gmail.com, with your answers and your computed results inside it. You can read every word before you send it. Nothing happens until you press send in your email app.</p>
               <label class="field-label" for="email-block">If the button doesn't open your email app</label>
               <p class="small">Copy the text below and email it to <strong>john8ade@gmail.com</strong>, with the subject line as shown:</p>
               <textarea class="email-block" id="email-block" readonly></textarea>
@@ -516,13 +532,13 @@
       <section class="legal" id="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Privacy Policy</h2>
         <p><strong>Second Act — Privacy Policy (working name)</strong></p>
-        <p class="updated">Last updated: November 10, 2026. Second Act is a working name for a small Canadian operation based in Toronto, Canada. Contact: john8ade@gmail.com.</p>
+        <p class="updated">Last updated: December 16, 2026. Second Act is a working name for a small Canadian operation based in Toronto, Canada. Contact: john8ade@gmail.com.</p>
 
         <h3>What we collect</h3>
         <p>If you take the Next Chapter Assessment, we collect your answers to its fourteen questions and your email address. That is all we collect from you directly. We do not ask for your date of birth, and we do not collect or store your payment details — payments are handled by Stripe on Stripe's own pages.</p>
 
         <h3>What we use it for</h3>
-        <p>Your answers are scored to produce your personal report (your profile, your strongest asset, and the one gap most worth closing first) and to deliver the briefing that comes with it. Your email is used to send you the report and briefing, and — only with your consent — to tell you about the sprint and related offerings. We do not sell your information, and we do not share it with anyone except as described here: Stripe processes your payment (and sees the payment details you give it); and this page itself stores nothing — your answers stay in your browser until you choose to email them to request your report, and the email you send is kept as the record of your request.</p>
+        <p>Your answers are scored to produce your personal report (your profile, your strongest asset, and the one gap most worth closing first) and to deliver the briefing that comes with it. Your email is used to send you the report and briefing, and — only with your consent — to tell you about the sprint and related offerings. We do not sell your information, and we do not share it with anyone except as described here: Stripe processes your payment (and sees the payment details you give it); the report-request form is processed by Formspree, which delivers your answers and email address to me. If you use the email route, your request arrives as an email and is kept as my record of it. Either way, your answers stay in your browser until you submit the form or send the email — nothing leaves this page before then. Visits to this page are counted with GoatCounter — no cookies, no personal data. It tells me how many people arrived, never who.</p>
 
         <h3>Consent and unsubscribing</h3>
         <p>Giving us your email for the report is your consent to receive the report and briefing by email. You can unsubscribe from further messages, or ask us to delete your data, at any time by replying to any email we send you. Unsubscribe requests are actioned the same day.</p>
@@ -549,7 +565,7 @@
         <p>Education about AI tools and skills for experienced men. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
 
         <h3>2. The assessment and briefing are free</h3>
-        <p>The fourteen-question assessment, your personal report, and the briefing (<em>The New Advantage</em>, PDF + video) are free. No account and no purchase are required for them.</p>
+        <p>The fourteen-question assessment, your personal report, and the briefing (<em>The New Advantage</em>, PDF) are free. No account and no purchase are required for them.</p>
 
         <h3>3. The founding sprint</h3>
         <p>A four-week, fully asynchronous programme: one recorded module each Monday, a real project each week, and written feedback within two business days. Three to five hours a week, at your own hours. No calls, no live sessions, no webinars. Cohort capped at 15 men. Everything you build in the sprint is yours to keep.</p>
@@ -579,7 +595,7 @@
         </nav>
         <p><strong>Second Act</strong> is a working name for a small Canadian operation based in Toronto, Canada. Payments are processed securely by Stripe under the name Adejuwonadvisory. Contact: john8ade@gmail.com — support is by email, answered in writing within one business day. Prices in USD.</p>
         <p><strong>Disclaimers.</strong> Second Act provides education about AI tools and skills. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Individual results depend on the person, the work, and the market. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
-        <p><strong>Privacy.</strong> Your assessment answers and email are used to produce your report, deliver the briefing, and — only with your consent — tell you about the sprint and related offerings. We do not sell or share your information. You may unsubscribe or request deletion at any time by replying to any email. (Canada — CASL-compliant.) On this page, nothing is stored: your answers stay in your browser until you choose to email them to request your report.</p>
+        <p><strong>Privacy.</strong> Your assessment answers and email are used to produce your report, deliver the briefing, and — only with your consent — tell you about the sprint and related offerings. We do not sell or share your information. You may unsubscribe or request deletion at any time by replying to any email. (Canada — CASL-compliant.) Your answers stay in your browser until you submit the report-request form or email them to us yourself.</p>
         <p><em>Prices in USD. "Second Act" is a working name.</em></p>
       </footer>
 
@@ -1095,6 +1111,7 @@
         if (results.sceptic) {
           lines.push("Note (from Q14): I read most AI news as hype. This report answers with evidence and makes no hype claims — that is a feature, and I expect it to be honoured.");
         }
+        if (typeof doorRef !== "undefined" && doorRef) lines.push("Door: " + doorRef);
         return { subject: subject, body: lines.join("\n") };
       }
 
@@ -1188,6 +1205,7 @@
           lines.push("Gap: none of the usual gaps.");
         }
         lines.push("Readiness band: " + results.band.name);
+        if (typeof doorRef !== "undefined" && doorRef) lines.push("Door: " + doorRef);
         return { subject: subject, body: lines.join("\n") };
       }
 
@@ -1196,6 +1214,55 @@
          in-app browser swallowed the scheme). Point the visitor at the
          copy option that already sits below the button. A successful
          handoff hides the page (app switch), which cancels the watch. */
+
+      /* ---------- Report-request form (form fix, Dec 2026) ----------
+         The form is the primary route; the email route below stays as
+         fallback (never depend on one). Hidden fields are filled from
+         the same state the email route uses, so the record Formspree
+         delivers is identical in content to the email request. The
+         ?ref= tag from the URL rides along so a door's completions can
+         be counted. */
+      var doorRef = "";
+      try {
+        doorRef = new URLSearchParams(window.location.search).get("ref") || "";
+      } catch (e) { doorRef = ""; }
+      el("form-ref").value = doorRef;
+
+      var reportForm = el("report-form");
+      var formStatus = el("form-status");
+      reportForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!results) {
+          formStatus.textContent = "Finish the assessment first — then this button sends your request.";
+          return;
+        }
+        var nameField = el("form-name");
+        var mailName = el("first-name");
+        if (nameField.value && !mailName.value) mailName.value = nameField.value;
+        var em = buildEmail();
+        el("form-subject").value = em.subject;
+        el("form-profile").value = results.profile.name;
+        el("form-request").value = em.body;
+        var btn = el("form-btn");
+        btn.disabled = true;
+        formStatus.textContent = "Sending…";
+        fetch(reportForm.action, {
+          method: "POST",
+          body: new FormData(reportForm),
+          headers: { "Accept": "application/json" }
+        }).then(function (resp) {
+          if (resp.ok) {
+            formStatus.textContent = "Request received. Your report and the briefing PDF will arrive by email.";
+            btn.textContent = "Request sent";
+          } else {
+            throw new Error("form endpoint refused");
+          }
+        }).catch(function () {
+          btn.disabled = false;
+          formStatus.textContent = "That didn't go through. Please use the email route below instead — it works in any email app.";
+        });
+      });
+
       var mailtoStatus = el("mailto-status");
       var mailtoTimer = null;
       function cancelMailtoWatch() {
@@ -1271,5 +1338,6 @@
       });
     })();
     </script>
+  <script data-goatcounter="https://secondact.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
