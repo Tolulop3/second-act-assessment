@@ -435,14 +435,14 @@
                 <p class="small">One email, with your report and the briefing PDF. No account, nothing to buy here — and you can ask me to delete your answers at any time by replying to that email.</p>
               </form>
               <label class="field-label" for="first-name">Prefer to send it yourself?</label>
-              <p class="small">This route still works. The button opens your email app with the request already written, addressed to john8ade@gmail.com, your answers and results inside it. You can read every word before sending, and nothing happens until you press send in your email app.</p>
+              <p class="small">This route still works. The button opens your email app with the request already written, your answers and results inside it. Read every word first. Nothing is sent until you press send yourself.</p>
               <input type="text" id="first-name" autocomplete="given-name" placeholder="First name" aria-label="Your first name (optional — used only inside the email you send)" />
               <div class="cta-row">
                 <button type="button" class="btn btn-secondary" id="mailto-btn">Open my email app — request my report</button>
                 <span class="copy-status" id="mailto-status" role="status"></span>
               </div>
               <label class="field-label" for="email-block">If the button doesn't open your email app</label>
-              <p class="small">Copy the text below and email it to <strong>john8ade@gmail.com</strong>, with the subject line as shown:</p>
+              <p class="small">Copy the text below into an email to Second Act, keeping the subject line as shown:</p>
               <textarea class="email-block" id="email-block" readonly></textarea>
               <div class="cta-row">
                 <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy the request text</button>
@@ -484,7 +484,7 @@
             <p>Your deposit is refundable in full, <strong>for any reason or no reason</strong>, at any time before the sprint starts and through the end of Week 1. One email is all it takes. Refunds are returned through Stripe to your original card within five business days. If the cohort does not run, every deposit is refunded in full automatically — you will not have to ask. After Week 1, the deposit forms part of the sprint price. That is the whole policy; there is no second page.</p>
           </div>
           <a class="btn" href="https://buy.stripe.com/4gMbJ0cuLgxnf0J386cEw00">Pay the $100 USD deposit — Stripe</a>
-          <p class="small" style="margin-top:0.9rem">Payments are processed securely by Stripe under the name Adejuwonadvisory. Prices in USD.</p>
+          <p class="small" style="margin-top:0.9rem">Payments are processed securely by Stripe. Prices in USD.</p>
         </div>
       </section>
 
@@ -541,7 +541,7 @@
       <section class="legal" id="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Privacy Policy</h2>
         <p><strong>Second Act — Privacy Policy (working name)</strong></p>
-        <p class="updated">Last updated: December 16, 2026. Second Act is a working name for a small Canadian operation based in Toronto, Canada. Contact: john8ade@gmail.com.</p>
+        <p class="updated">Last updated: December 24, 2026. Second Act is a working name for a small Canadian operation.</p>
 
         <h3>What we collect</h3>
         <p>If you take the Next Chapter Assessment, we collect your answers to its fourteen questions and your email address. That is all we collect from you directly. We do not ask for your date of birth, and we do not collect or store your payment details — payments are handled by Stripe on Stripe's own pages.</p>
@@ -559,7 +559,7 @@
         <p>Assessment answers are kept only as long as needed to deliver your report and, if you join, to run the sprint. If you ask us to delete them sooner, we do.</p>
 
         <h3>Questions</h3>
-        <p>Email john8ade@gmail.com and we will answer in writing within one business day.</p>
+        <p>Reply to your report email. You will get an answer in writing within one business day.</p>
       </section>
 
       <hr class="rule" />
@@ -592,7 +592,7 @@
         <p>The sprint asks for honest answers in the assessment and real project work in your own week. If you cannot give it three hours a week right now, do not join this cohort; it will run again.</p>
 
         <h3>8. Changes and contact</h3>
-        <p>If these terms change, the version in force when you paid is the version that governs your place. Questions: john8ade@gmail.com, answered in writing within one business day.</p>
+        <p>If these terms change, the version in force when you paid is the version that governs your place. Questions: reply to your report email, answered in writing within one business day.</p>
       </section>
 
       <!-- FOOTER -->
@@ -602,7 +602,7 @@
           <a href="#terms">Terms of Service</a>
           <a href="#assessment">Take the assessment</a>
         </nav>
-        <p><strong>Second Act</strong> is a working name for a small Canadian operation based in Toronto, Canada. Payments are processed securely by Stripe under the name Adejuwonadvisory. Contact: john8ade@gmail.com — support is by email, answered in writing within one business day. Prices in USD.</p>
+        <p><strong>Second Act</strong> is a working name for a small Canadian operation. Payments are processed securely by Stripe. Support is by email, answered in writing within one business day. Prices in USD.</p>
         <p><strong>Disclaimers.</strong> Second Act provides education about AI tools and skills. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Individual results depend on the person, the work, and the market. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
         <p><strong>Privacy.</strong> Your assessment answers and email are used to produce your report, deliver the briefing, and — only with your consent — tell you about the sprint and related offerings. We do not sell or share your information. You may unsubscribe or request deletion at any time by replying to any email. (Canada — CASL-compliant.) Your answers stay in your browser until you submit the report-request form or email them to us yourself.</p>
         <p><em>Prices in USD. "Second Act" is a working name.</em></p>
@@ -1343,7 +1343,7 @@
         /* Compose fresh at tap time so a name typed just now is included
            even if the field's change event has not fired yet. */
         refreshEmailText(true);
-        copyText(el("email-block").value, el("copy-email-status"), "Copied — paste it into an email to john8ade@gmail.com.");
+        copyText(el("email-block").value, el("copy-email-status"), "Copied. Paste it into an email to Second Act.");
       });
     })();
     </script>
