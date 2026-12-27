@@ -293,20 +293,44 @@
       footer nav { margin-bottom: 1.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
       footer nav a { padding: 0.4rem 0; display: inline-block; min-height: 36px; font-weight: 700; }
       .hidden { display: none !important; }
+
+      /* Hero v4 (Design candidate, QA pass Dec 27) */
+      .hero-v4{--paper:#f6f1e7;--ink:#191713;--dim:#6b655a;--accent:#9a3412;--line2:#ddd3c0;background:var(--paper);color:var(--ink);padding:28px 24px 36px;margin:0 -24px}
+      .hero-v4 .top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-size:13px;letter-spacing:.14em;font-weight:700}
+      .hero-v4 .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-top:36px;align-items:start}
+      .hero-v4 .eye{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13.5px}
+      .hero-v4 h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:16px 0}
+      .hero-v4 .sub{color:var(--dim);font-size:19px;line-height:1.6;max-width:30em}
+      .hero-v4 .cta{display:inline-block;background:var(--ink);color:var(--paper);font-weight:700;padding:17px 30px;border-radius:4px;text-decoration:none;margin-top:24px}
+      .hero-v4 .note{color:var(--dim);font-size:14.5px;margin-top:12px}
+      .hero-v4 .sheet{background:#fffdf7;border:1px solid var(--line2);padding:30px;transform:rotate(1.2deg);box-shadow:0 30px 60px rgba(60,45,20,.18);position:relative}
+      .hero-v4 .stamp{position:absolute;top:18px;right:18px;border:2px solid var(--accent);color:var(--accent);padding:4px 10px;font-weight:800;letter-spacing:.12em;font-size:12px;transform:rotate(4deg)}
+      .hero-v4 .sheet h2{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:6px 0}
+      .hero-v4 .row{border-top:1px solid var(--line2);padding:14px 0;line-height:1.55}
+      .hero-v4 .row b{display:block;font-size:12px;letter-spacing:.12em;color:var(--accent)}
+      @media(max-width:760px){.hero-v4 .grid{grid-template-columns:1fr}.hero-v4{margin:0 -16px}}
     </style>
   </head>
   <body>
     <main class="wrap">
 
-      <!-- HERO — copy: LANDING_COPY.md -->
-      <section class="hero" aria-labelledby="hero-h">
-        <h1 id="hero-h">The next era is not going to wait. Neither should you.</h1>
-        <p class="lede">You spent thirty or forty years becoming genuinely good at something. That has not expired — and it is worth more in the age of AI than it was before it, <em>if</em> it gets connected to the new tools.</p>
-        <p>Find out where you stand. The <strong>Next Chapter Assessment</strong> takes about three minutes: fourteen questions about your experience, your ambitions, and your honest starting point with AI. In return you get a straight read — your profile, your strongest asset, and the one gap most worth closing first. No flattery. The gap is in there on purpose; a mirror that only compliments you is a decoration.</p>
-        <div class="cta-row">
-          <a class="btn" href="#assessment">Take the assessment — free, about 3 minutes</a>
+      <!-- HERO v4 — Design candidate, Copy Desk lines, QA pass Dec 27 -->
+      <section class="hero-v4" aria-labelledby="hero-h">
+        <div class="top"><span>SECOND ACT</span><span>NEXT CHAPTER ASSESSMENT</span></div>
+        <div class="grid"><div>
+          <div class="eye">For experienced men, 50 to 75</div>
+          <h1 id="hero-h">You have built things for decades. The question is what they add up to now.</h1>
+          <p class="sub">A free 3-minute assessment for experienced men. You get a written report on where you stand, and one clear step to build next.</p>
+          <a class="cta" href="#assessment">Start the free assessment</a>
+          <p class="note">3 minutes. Written report. No call required.</p>
         </div>
-        <p class="audience-note">Written for experienced men — roughly 50 to 75, and professionals 45+ — who intend to stay in the game. If you're looking for a get-rich-quick scheme, this is not one, and the FAQ below will save you the trouble of reading further.</p>
+        <div class="sheet"><div class="stamp">SAMPLE</div>
+          <div class="eye">YOUR REPORT · PAGE 1</div><h2>The Strategic Mind</h2>
+          <div class="row"><b>STRONGEST ASSET</b>Decades of pattern recognition, with the evidence quoted back to you.</div>
+          <div class="row"><b>ONE GAP</b>The asset is proven. The offer built on it is not yet named.</div>
+          <div class="row"><b>FIRST STEP</b>One written move for this week, named in your report.</div>
+        </div></div>
+        <p class="audience-note">Written for experienced men, roughly 50 to 75, and professionals 45+, who intend to stay in the game. If you're looking for a get-rich-quick scheme, this is not one, and the FAQ below will save you the trouble of reading further.</p>
       </section>
 
       <hr class="rule" />
