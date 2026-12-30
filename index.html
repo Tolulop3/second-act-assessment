@@ -295,7 +295,7 @@
       .hidden { display: none !important; }
 
       /* Hero v4 (Design candidate, QA pass Dec 27) */
-      .hero-v4{--paper:#f6f1e7;--ink:#191713;--dim:#6b655a;--accent:#9a3412;--line2:#ddd3c0;background:var(--paper);color:var(--ink);padding:28px 24px 36px;margin:0 -24px}
+      .hero-v4{--paper:#f6f1e7;--ink:#191713;--dim:#6b655a;--accent:#9a3412;--line2:#ddd3c0;background:var(--paper);color:var(--ink);padding:28px max(24px,calc(50vw - 34rem)) 36px;margin:0 calc(50% - 50vw)}
       .hero-v4 .top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-size:13px;letter-spacing:.14em;font-weight:700}
       .hero-v4 .grid{display:block;margin-top:40px;text-align:center}
       .hero-v4 .eye{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13.5px}
@@ -308,7 +308,7 @@
       .hero-v4 .sheet h2{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:6px 0}
       .hero-v4 .row{border-top:1px solid var(--line2);padding:14px 0;line-height:1.55}
       .hero-v4 .row b{display:block;font-size:12px;letter-spacing:.12em;color:var(--accent)}
-      @media(max-width:760px){.hero-v4 .grid{grid-template-columns:1fr}.hero-v4{margin:0 -16px}}
+      @media(max-width:760px){.hero-v4{padding-left:16px;padding-right:16px}}
     </style>
   </head>
   <body>
@@ -592,7 +592,7 @@
       <section class="legal" id="terms" aria-labelledby="terms-h">
         <h2 id="terms-h">Terms of Service</h2>
         <p><strong>Second Act — Terms of Service (working name)</strong></p>
-        <p class="updated">Last updated: November 10, 2026. By taking the assessment or reserving a sprint place, you agree to these terms.</p>
+        <p class="updated">Last updated: December 30, 2026. By taking the assessment or reserving a sprint place, you agree to these terms.</p>
 
         <h3>1. What Second Act is</h3>
         <p>Education about AI tools and skills for experienced men. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
