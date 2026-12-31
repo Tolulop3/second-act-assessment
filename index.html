@@ -542,7 +542,7 @@
 
         <details class="faq">
           <summary>Who is behind this?</summary>
-          <p>Second Act is a small, Canadian operation (Second Act is a working name while we validate). We keep it deliberately small: the assessment, briefing, and sprint are built and reviewed by people, feedback is written by hand, and support is by email with answers within one business day. We would rather be small and straight with you than large and loud.</p>
+          <p>Second Act is a small operation. We keep it deliberately small: the assessment, briefing, and sprint are built and reviewed by people, feedback is written by hand, and support is by email with answers within one business day. We would rather be small and straight with you than large and loud.</p>
         </details>
       </section>
 
@@ -551,8 +551,8 @@
       <!-- PRIVACY POLICY — PRIVACY_AND_TERMS section A, twin adaptation in the data paragraph -->
       <section class="legal" id="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Privacy Policy</h2>
-        <p><strong>Second Act — Privacy Policy (working name)</strong></p>
-        <p class="updated">Last updated: December 30, 2026. Second Act is a working name for a small Canadian operation.</p>
+        <p><strong>Second Act — Privacy Policy</strong></p>
+        <p class="updated">Last updated: December 30, 2026.</p>
 
         <h3>What we collect</h3>
         <p>If you take the Next Chapter Assessment, we collect your answers to its fourteen questions and your email address. That is all we collect from you directly. We do not ask for your date of birth, and we do not collect or store your payment details — payments are handled by Stripe on Stripe's own pages.</p>
@@ -578,7 +578,7 @@
       <!-- TERMS OF SERVICE — PRIVACY_AND_TERMS section B -->
       <section class="legal" id="terms" aria-labelledby="terms-h">
         <h2 id="terms-h">Terms of Service</h2>
-        <p><strong>Second Act — Terms of Service (working name)</strong></p>
+        <p><strong>Second Act — Terms of Service</strong></p>
         <p class="updated">Last updated: December 30, 2026. By taking the assessment or reserving a sprint place, you agree to these terms.</p>
 
         <h3>1. What Second Act is</h3>
@@ -613,10 +613,9 @@
           <a href="#terms">Terms of Service</a>
           <a href="#assessment">Take the assessment</a>
         </nav>
-        <p><strong>Second Act</strong> is a working name for a small Canadian operation. Payments are processed securely by Stripe. Support is by email, answered in writing within one business day. Prices in USD.</p>
+        <p>Payments are processed securely by Stripe. Support is by email, answered in writing within one business day. Prices in USD.</p>
         <p><strong>Disclaimers.</strong> Second Act provides education about AI tools and skills. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Individual results depend on the person, the work, and the market. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
         <p><strong>Privacy.</strong> Your assessment answers and email are used to produce your report, deliver the briefing, and — only with your consent — tell you about the sprint and related offerings. We do not sell or share your information. You may unsubscribe or request deletion at any time by replying to any email. (Canada — CASL-compliant.) Your answers stay in your browser until you submit the report-request form or email them to us yourself.</p>
-        <p><em>Prices in USD. "Second Act" is a working name.</em></p>
       </footer>
 
     </main>
@@ -894,6 +893,10 @@
           band = BANDS.early;
         }
 
+        var contradictions = [];
+        if ((ans[10] === "C" || ans[10] === "D") && useCount > 0) contradictions.push("You said you have not used AI tools yourself, and also named work you have used AI for.");
+        if (ans[10] === "A" && q11None) contradictions.push("You said you use AI tools most days, and also that you have used AI for none of the listed work.");
+        if (ans[5] === "A" && ans[6] === "C") contradictions.push("You said your knowledge is written down for others to use, and also that you start from the beginning every time someone asks.");
         /* First step sizing by Q8 (§2.6) */
         var sizing;
         if (ans[8] === "A" || ans[8] === "D") sizing = "full version";
@@ -909,6 +912,7 @@
           frontier: allZero,
           band: band,
           sizing: sizing,
+          contradictions: contradictions,
           pacing: ans[14] === "C",
           sceptic: ans[14] === "D"
         };
@@ -1125,6 +1129,7 @@
           lines.push("Gap: none of the usual gaps. " + FRONTIER);
         }
         lines.push("Readiness band: " + results.band.name + " — " + results.band.sentence);
+        if (results.contradictions && results.contradictions.length) lines.push("Consistency note: " + results.contradictions.join(" "));
         if (results.pacing) {
           lines.push("Pacing (from Q14): one tool, one job, in order — the step is sized smaller, not vaguer.");
         }
