@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://startsecondact.com/sitemap.xml
