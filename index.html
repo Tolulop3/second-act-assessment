@@ -1127,6 +1127,7 @@
           lines.push("First step (" + results.sizing + "): " + results.gap.step);
         } else {
           lines.push("Gap: none of the usual gaps. " + FRONTIER);
+          lines.push("First step (" + results.sizing + "): Pick one recurring decision and direct an AI tool through it end to end, then write down where your judgement changed the output.");
         }
         lines.push("Readiness band: " + results.band.name + " — " + results.band.sentence);
         if (results.contradictions && results.contradictions.length) lines.push("Consistency note: " + results.contradictions.join(" "));
