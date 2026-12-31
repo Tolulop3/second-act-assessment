@@ -458,20 +458,6 @@
                 </div>
                 <p class="small">One email, with your report and the briefing PDF. No account, nothing to buy here — and you can ask me to delete your answers at any time by replying to that email.</p>
               </form>
-              <label class="field-label" for="first-name">Prefer to send it yourself?</label>
-              <p class="small">This route still works. The button opens your email app with the request already written, your answers and results inside it. Read every word first. Nothing is sent until you press send yourself.</p>
-              <input type="text" id="first-name" autocomplete="given-name" placeholder="First name" aria-label="Your first name (optional — used only inside the email you send)" />
-              <div class="cta-row">
-                <button type="button" class="btn btn-secondary" id="mailto-btn">Open my email app — request my report</button>
-                <span class="copy-status" id="mailto-status" role="status"></span>
-              </div>
-              <label class="field-label" for="email-block">If the button doesn't open your email app</label>
-              <p class="small">Copy the text below into an email to Second Act, keeping the subject line as shown:</p>
-              <textarea class="email-block" id="email-block" readonly></textarea>
-              <div class="cta-row">
-                <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy the request text</button>
-                <span class="copy-status" id="copy-email-status" role="status"></span>
-              </div>
               <p class="small" style="margin-top:1rem">When the report arrives, reply to it and say whether it read like you. Every reply is read — that answer is how this assessment gets more honest.</p>
             </div>
 
@@ -508,6 +494,7 @@
             <p>Your deposit is refundable in full, <strong>for any reason or no reason</strong>, at any time before the sprint starts and through the end of Week 1. One email is all it takes. Refunds are returned through Stripe to your original card within five business days. If the cohort does not run, every deposit is refunded in full automatically — you will not have to ask. After Week 1, the deposit forms part of the sprint price. That is the whole policy; there is no second page.</p>
           </div>
           <a class="btn" href="https://buy.stripe.com/4gMbJ0cuLgxnf0J386cEw00">Pay the $100 USD deposit — Stripe</a>
+          <p class="small">The deposit is $100 USD. Stripe may show the equivalent in your local currency at checkout.</p>
           <p class="small" style="margin-top:0.9rem">Payments are processed securely by Stripe. Prices in USD.</p>
         </div>
       </section>
@@ -565,7 +552,7 @@
       <section class="legal" id="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Privacy Policy</h2>
         <p><strong>Second Act — Privacy Policy (working name)</strong></p>
-        <p class="updated">Last updated: December 24, 2026. Second Act is a working name for a small Canadian operation.</p>
+        <p class="updated">Last updated: December 30, 2026. Second Act is a working name for a small Canadian operation.</p>
 
         <h3>What we collect</h3>
         <p>If you take the Next Chapter Assessment, we collect your answers to its fourteen questions and your email address. That is all we collect from you directly. We do not ask for your date of birth, and we do not collect or store your payment details — payments are handled by Stripe on Stripe's own pages.</p>
@@ -755,7 +742,7 @@
           name: "The Strategic Mind",
           identity: "You see how things connect. Experience made you a strategist.",
           strength: "Pattern recognition",
-          card: "Thirty years of pattern recognition. Now pointing it at the tools of the next era. — I took the Next Chapter Assessment."
+          card: "Decades of pattern recognition. Now pointing it at the tools of the next era. — I took the Next Chapter Assessment."
         },
         UB: {
           name: "The Untapped Builder",
@@ -1117,7 +1104,7 @@
       }
 
       function buildEmail() {
-        var firstName = el("first-name").value.replace(/\s+/g, " ").trim();
+        var firstName = el("form-name").value.replace(/\s+/g, " ").trim();
         var subject = "My report request — " + results.profile.name;
         var lines = [];
         lines.push("Please send me my Next Chapter Assessment report and the free briefing PDF (The New Advantage).");
@@ -1162,10 +1149,10 @@
            timer below (after the transition has settled), and the email
            itself is always composed from live state at the moment it is
            used (mailto / copy), so no refresh timing can lose the name. */
-        if (!force && document.activeElement === el("first-name")) return;
+        if (!force && document.activeElement === el("form-name")) return;
         var em = buildEmail();
-        var text = "To: john8ade@gmail.com\nSubject: " + em.subject + "\n\n" + em.body;
-        var block = el("email-block");
+        var text = "To: \nSubject: " + em.subject + "\n\n" + em.body;
+        var block = el("email-block"); if (!block) return;
         if (block.value !== text) block.value = text;
       }
 
@@ -1176,7 +1163,7 @@
          delay, so the textarea write lands after the keyboard/focus
          transition has fully settled — and it is cancelled outright if
          the field is focused again first. */
-      var nameField = el("first-name");
+      var nameField = el("form-name");
       var nameRefreshTimer = null;
       nameField.addEventListener("blur", function () {
         if (nameRefreshTimer) window.clearTimeout(nameRefreshTimer);
@@ -1207,7 +1194,7 @@
          inside every handler's limit. The full prose text remains in the
          copy block, unchanged, as the read-it-all / fallback path. */
       function buildCompactEmail() {
-        var firstName = el("first-name").value.replace(/\s+/g, " ").trim();
+        var firstName = el("form-name").value.replace(/\s+/g, " ").trim();
         var subject = "My report request \u2014 " + results.profile.name;
         var parts = [];
         QUESTIONS.forEach(function (q) {
@@ -1270,7 +1257,7 @@
           return;
         }
         var nameField = el("form-name");
-        var mailName = el("first-name");
+        var mailName = el("form-name");
         if (nameField.value && !mailName.value) mailName.value = nameField.value;
         var em = buildEmail();
         el("form-subject").value = em.subject;
@@ -1307,30 +1294,6 @@
       window.addEventListener("pagehide", cancelMailtoWatch);
 
       var mailtoLink = null;
-      el("mailto-btn").addEventListener("click", function () {
-        if (!results) return;
-        var em = buildCompactEmail();
-        var href = "mailto:john8ade@gmail.com?subject=" + encodeURIComponent(em.subject) +
-                   "&body=" + encodeURIComponent(em.body);
-        mailtoStatus.textContent = "";
-        cancelMailtoWatch();
-        mailtoTimer = window.setTimeout(function () {
-          mailtoTimer = null;
-          mailtoStatus.textContent = "If your email app didn\u2019t open, use the copy option below \u2014 it works in any email app.";
-        }, 1800);
-        /* Fire the mailto from a persistent hidden anchor, created once
-           and never removed. The previous approach — creating an anchor,
-           clicking it, and removing it in the same task — is unreliable
-           in WebKit, which can cancel the navigation when the node
-           disappears, leaving a blank screen. */
-        if (!mailtoLink) {
-          mailtoLink = document.createElement("a");
-          mailtoLink.style.display = "none";
-          document.body.appendChild(mailtoLink);
-        }
-        mailtoLink.href = href;
-        mailtoLink.click();
-      });
 
       /* ---------- Copy helpers ---------- */
       function copyText(text, statusEl, doneMsg) {
@@ -1361,13 +1324,6 @@
       el("copy-card-btn").addEventListener("click", function () {
         if (!results) return;
         copyText(cardText(), el("copy-card-status"), "Copied — ready to paste wherever you share it.");
-      });
-
-      el("copy-email-btn").addEventListener("click", function () {
-        /* Compose fresh at tap time so a name typed just now is included
-           even if the field's change event has not fired yet. */
-        refreshEmailText(true);
-        copyText(el("email-block").value, el("copy-email-status"), "Copied. Paste it into an email to Second Act.");
       });
     })();
     </script>
