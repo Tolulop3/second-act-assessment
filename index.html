@@ -296,7 +296,7 @@
 
       /* Hero v4 (Design candidate, QA pass Dec 27) */
       .hero-v4{--paper:#f6f1e7;--ink:#191713;--dim:#6b655a;--accent:#9a3412;--line2:#ddd3c0;background:var(--paper);color:var(--ink);padding:28px max(24px,calc(50vw - 34rem)) 36px;margin:0 calc(50% - 50vw)}
-      .hero-v4 .top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-size:13px;letter-spacing:.14em;font-weight:700}
+      .hero-v4 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-size:13px;letter-spacing:.14em;font-weight:700}
       .hero-v4 .grid{display:block;margin-top:40px;text-align:center}
       .hero-v4 .eye{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13.5px}
       .hero-v4 h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:16px 0}
@@ -316,12 +316,12 @@
 
       <!-- HERO v5 centered — Design candidate, Copy Desk lines, QA pass Dec 29 -->
       <section class="hero-v4" aria-labelledby="hero-h">
-        <div class="top"><span>SECOND ACT</span><a href="/reads/" style="color:inherit;text-decoration:none;text-transform:uppercase">Reads</a><span>NEXT CHAPTER ASSESSMENT</span></div>
+        <div class="top"><a href="/" style="color:inherit;text-decoration:none">SECOND ACT</a><a href="/reads/" style="color:inherit;text-decoration:none;text-transform:uppercase">Reads</a><a href="/#assessment" style="color:inherit;text-decoration:none">NEXT CHAPTER ASSESSMENT</a></div>
         <div class="grid"><div>
           <div class="eye">For experienced men, 50 to 75</div>
           <h1 id="hero-h">You have built things for decades. The question is what they add up to now.</h1>
           <p class="sub">A system for turning experience into capability that compounds: clearer values, stronger resources, better wellbeing, work that still achieves. The free assessment gives you the clarity and the roadmap. What you build on it is yours.</p>
-          <a class="cta" href="#assessment">Start the free assessment</a>
+          <a class="cta" href="/#assessment">Start the free assessment</a>
           <p class="note">3 minutes. Written report. No call required.</p>
         </div>
         <div class="sheet"><div class="stamp">SAMPLE</div>
@@ -611,7 +611,7 @@
         <nav aria-label="Legal">
           <a href="#privacy">Privacy Policy</a>
           <a href="#terms">Terms of Service</a>        <a href="/reads/">Reads</a>
-          <a href="#assessment">Take the assessment</a>
+          <a href="/#assessment">Take the assessment</a>
         </nav>
         <p>Payments are processed securely by Stripe. Support is by email, answered in writing within one business day. Prices in USD.</p>
         <p><strong>Disclaimers.</strong> Second Act provides education about AI tools and skills. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Individual results depend on the person, the work, and the market. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
