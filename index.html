@@ -441,7 +441,7 @@
             <!-- REPORT REQUEST BY EMAIL (twin flow) -->
             <div class="step-block">
               <h3>Request your full report</h3>
-              <p>Your full report and the free briefing PDF, <em>The New Advantage</em>, arrive by email. Enter your email below and press the button — that sends me your answers and your results, and your report is built from them. Nothing is sent before you press it. If you would rather send the request yourself, the email route underneath stays open.</p>
+              <p>Your full report and the free briefing PDF, <em>The New Advantage</em>, arrive by email within a few minutes — check your spam or junk folder if you do not see it. Enter your email below and press the button — that sends me your answers and your results, and your report is built from them. Nothing is sent before you press it. If you would rather send the request yourself, the email route underneath stays open.</p>
               <form id="report-form" action="https://formspree.io/f/mrpkllkz" method="POST">
                 <label class="field-label" for="form-name">Your first name <span class="small">(optional)</span></label>
                 <input type="text" id="form-name" name="first_name" autocomplete="given-name" placeholder="First name" />
@@ -494,7 +494,7 @@
             <p>Your deposit is refundable in full, <strong>for any reason or no reason</strong>, at any time before the sprint starts and through the end of Week 1. One email is all it takes. Refunds are returned through Stripe to your original card within five business days. If the cohort does not run, every deposit is refunded in full automatically — you will not have to ask. After Week 1, the deposit forms part of the sprint price. That is the whole policy; there is no second page.</p>
           </div>
           <a class="btn" href="https://buy.stripe.com/4gMbJ0cuLgxnf0J386cEw00">Pay the $100 USD deposit — Stripe</a>
-          <p class="small">The deposit is $100 USD. Stripe may show the equivalent in your local currency at checkout.</p>
+          <p class="small">The deposit is $100 USD. Stripe may show the equivalent in your local currency at checkout; if you pay in USD with a card in another currency, your bank may convert the charge and add fees totaling around 4%, so the amount on your statement may be higher than the USD price shown. On your card statement and Stripe receipt, the charge appears under Adejuwonadvisory — that is the billing name for Second Act, so the charge is ours.</p>
           <p class="small" style="margin-top:0.9rem">Payments are processed securely by Stripe. Prices in USD.</p>
         </div>
       </section>
@@ -613,7 +613,7 @@
           <a href="#terms">Terms of Service</a>        <a href="/reads/">Reads</a>
           <a href="/#assessment">Take the assessment</a>
         </nav>
-        <p>Payments are processed securely by Stripe. Contact and refund requests: <a href="mailto:hello@startsecondact.com">hello@startsecondact.com</a> — answered in writing within one business day. Prices in USD.</p>
+        <p>Payments are processed securely by Stripe under the billing name Adejuwonadvisory — that is Second Act's billing name, so a charge from Adejuwonadvisory is ours. Contact and refund requests: <a href="mailto:hello@startsecondact.com">hello@startsecondact.com</a> — answered in writing within one business day. Prices in USD.</p>
         <p><strong>Disclaimers.</strong> Second Act provides education about AI tools and skills. Nothing on this page, in the assessment, in the briefing, or in the sprint is financial, medical, legal, or investment advice, and nothing here promises or implies any income, business result, or other outcome. Individual results depend on the person, the work, and the market. Assessment results are an educational reflection based on your answers, not a professional evaluation.</p>
         <p><strong>Privacy.</strong> Your assessment answers and email are used to produce your report, deliver the briefing, and — only with your consent — tell you about the sprint and related offerings. We do not sell or share your information. You may unsubscribe or request deletion at any time by replying to any email. (Canada — CASL-compliant.) Your answers stay in your browser until you submit the report-request form or email them to us yourself.</p>
       </footer>
@@ -1278,7 +1278,7 @@
           headers: { "Accept": "application/json" }
         }).then(function (resp) {
           if (resp.ok) {
-            formStatus.textContent = "Request received. Your report and the briefing PDF will arrive by email.";
+            formStatus.textContent = "Request received. Your report and the briefing PDF will arrive by email within a few minutes — check your spam or junk folder if you do not see it.";
             btn.textContent = "Request sent";
           } else {
             throw new Error("form endpoint refused");
