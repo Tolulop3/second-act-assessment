@@ -397,6 +397,7 @@
           <div id="quiz-start" class="quiz-start">
             <p><strong>About three minutes.</strong> Answer as you honestly are, not as you plan to be — the read is only worth having if it's true. There are no accounts, no email field, and nothing to buy to see your profile.</p>
             <button type="button" class="btn" id="start-btn">Start the assessment</button>
+          <p class="small">Privacy: your answers and result are saved only in this browser (localStorage) for up to 30 days after your last visit, so reloading resumes where you left off. They are not sent to us unless you submit the report request. Retaking the assessment clears the saved copy, as does clearing this site's browser data.</p>
           </div>
 
           <!-- Question screen -->
@@ -462,7 +463,8 @@
             </div>
 
             <div class="step-block">
-              <p class="small">Want to run it again with different answers? <button type="button" class="btn btn-secondary" id="retake-btn" style="min-height:40px;padding:0.35rem 0.9rem">Start the assessment again</button></p>
+              <p class="small">Privacy: your answers and this result are saved only in this browser (localStorage) for up to 30 days after your last visit, so reloading keeps them here. They are not sent to us unless you submit the report request above. Retaking clears the saved copy, as does clearing this site's browser data.</p>
+          <p class="small">Want to run it again with different answers? <button type="button" class="btn btn-secondary" id="retake-btn" style="min-height:40px;padding:0.35rem 0.9rem">Start the assessment again</button></p>
             </div>
           </div>
         </div>
@@ -552,8 +554,10 @@
       <section class="legal" id="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Privacy Policy</h2>
         <p><strong>Second Act — Privacy Policy</strong></p>
-        <p class="updated">Last updated: December 30, 2026.</p>
+        <p class="updated">Last updated: January 2, 2027.</p>
 
+        <h3>Saved on your device</h3>
+        <p>So that reloading the page does not lose your place, your assessment answers and result are saved in your browser's local storage (localStorage) for up to 30 days after your last visit. That saved copy stays on your device: it is not sent to us unless you submit the report request. Retaking the assessment clears it, and so does clearing this site's data in your browser.</p>
         <h3>What we collect</h3>
         <p>If you take the Next Chapter Assessment, we collect your answers to its fourteen questions and your email address. That is all we collect from you directly. We do not ask for your date of birth, and we do not collect or store your payment details — payments are handled by Stripe on Stripe's own pages.</p>
 
@@ -919,7 +923,82 @@
       }
 
       /* ---------- Quiz UI ---------- */
-      var answers = {}; /* single-choice: letter; Q11: array of option texts */
+      var answers = {};
+      /* Reload-resume: answers/result persist only in this browser. */
+      var STORAGE_KEY = "second-act-assessment-v1";
+      var STORAGE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+      function clearSavedState() {
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      }
+      function saveState(stage) {
+        if (stage === "question" && current === 0 && Object.keys(answers).length === 0) {
+          clearSavedState();
+          return;
+        }
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version: 1,
+            stage: stage,
+            current: current,
+            answers: answers,
+            savedAt: Date.now()
+          }));
+        } catch (e) { /* Storage unavailable (e.g. private mode): assessment still works. */ }
+      }
+      function validSavedAnswers(saved) {
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) return null;
+        var clean = {};
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          var value = saved[q.n];
+          if (value == null) continue;
+          if (q.multi) {
+            if (!Array.isArray(value)) return null;
+            var picks = [];
+            for (var j = 0; j < value.length; j++) {
+              if (q.options.indexOf(value[j]) === -1) return null;
+              if (picks.indexOf(value[j]) === -1) picks.push(value[j]);
+            }
+            if (picks.length > 1 && picks.indexOf("None of these") !== -1) return null;
+            if (picks.length) clean[q.n] = picks;
+          } else {
+            if (typeof value !== "string" || value.length !== 1) return null;
+            var idx = value.charCodeAt(0) - 65;
+            if (idx < 0 || idx >= q.options.length) return null;
+            clean[q.n] = value;
+          }
+        }
+        return clean;
+      }
+      function restoreSavedState() {
+        var raw;
+        try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
+        if (!raw) return;
+        try {
+          var saved = JSON.parse(raw);
+          var clean = saved && saved.version === 1 ? validSavedAnswers(saved.answers) : null;
+          var age = saved && typeof saved.savedAt === "number" ? Date.now() - saved.savedAt : -1;
+          if (!clean || age < 0 || age > STORAGE_MAX_AGE_MS ||
+              (saved.stage !== "question" && saved.stage !== "result")) {
+            clearSavedState();
+            return;
+          }
+          answers = clean;
+          current = Math.max(0, Math.min(QUESTIONS.length - 1,
+            typeof saved.current === "number" ? Math.floor(saved.current) : 0));
+          if (saved.stage === "result") {
+            if (!QUESTIONS.every(isAnswered)) { clearSavedState(); answers = {}; current = 0; return; }
+            started = true;
+            finish();
+            return;
+          }
+          started = true;
+          startScreen.classList.add("hidden");
+          resultScreen.classList.add("hidden");
+          mainScreen.classList.remove("hidden");
+          renderQuestion(false);
+        } catch (e) { clearSavedState(); }
+      } /* single-choice: letter; Q11: array of option texts */
       var current = 0; /* index into QUESTIONS once started */
       var started = false;
 
@@ -1016,6 +1095,7 @@
         });
 
         nextBtn.disabled = !isAnswered(q);
+        saveState("question");
         if (focus) qText.focus();
       }
 
@@ -1043,6 +1123,7 @@
       });
 
       el("retake-btn").addEventListener("click", function () {
+        clearSavedState();
         if (nameRefreshTimer) {
           window.clearTimeout(nameRefreshTimer);
           nameRefreshTimer = null;
@@ -1060,6 +1141,7 @@
 
       function finish() {
         results = computeResults(answers);
+        saveState("result");
         mainScreen.classList.add("hidden");
         resultScreen.classList.remove("hidden");
         el("result-name").textContent = results.profile.name;
@@ -1256,7 +1338,9 @@
 
       var reportForm = el("report-form");
       var formStatus = el("form-status");
-      reportForm.addEventListener("submit", function (ev) {
+      restoreSavedState();
+
+        reportForm.addEventListener("submit", function (ev) {
         ev.preventDefault();
         if (!results) {
           formStatus.textContent = "Finish the assessment first — then this button sends your request.";
