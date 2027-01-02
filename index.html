@@ -58,7 +58,7 @@
         font-size: 18px;
         line-height: 1.62;
       }
-      .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+      .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }    body:has(#mainScreen:not(.hidden)) .intro-block, body:has(#resultScreen:not(.hidden)) .intro-block { display: none !important; }
       h1, h2, h3 {
         font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
         line-height: 1.18;
@@ -315,7 +315,7 @@
     <main class="wrap">
 
       <!-- HERO v5 centered — Design candidate, Copy Desk lines, QA pass Dec 29 -->
-      <section class="hero-v4" aria-labelledby="hero-h">
+      <section class="hero-v4 intro-block" aria-labelledby="hero-h">
         <div class="top"><a href="/" style="color:inherit;text-decoration:none">SECOND ACT</a><a href="/reads/" style="color:inherit;text-decoration:none;text-transform:uppercase">Reads</a><a href="/#assessment" style="color:inherit;text-decoration:none">NEXT CHAPTER ASSESSMENT</a></div>
         <div class="grid"><div>
           <div class="eye">For experienced men, 50 to 75</div>
@@ -336,7 +336,7 @@
       <hr class="rule" />
 
       <!-- HOW IT WORKS — copy: LANDING_COPY.md -->
-      <section aria-label="About this assessment"><h2>The offer, in plain words</h2><p><strong>Free 3-minute assessment.</strong> Written report naming your strongest asset, one honest gap, and your first step this week. No call required.</p><p><strong>Built by Tolu</strong>, for experienced men who have built things for decades and want the next chapter to count.</p><p><strong>Privacy.</strong> Your answers go to us only, to prepare your report. Nothing is sold, nothing is shared.</p><p><strong>Scoring.</strong> Your answers are scored by a fixed method, the same for everyone. The report shows where you are strongest, where the one gap sits, and why, in plain words.</p></section><hr class="rule" /><section aria-labelledby="how-h">
+      <section class="intro-block" aria-label="About this assessment"><h2>The offer, in plain words</h2><p><strong>Free 3-minute assessment.</strong> Written report naming your strongest asset, one honest gap, and your first step this week. No call required.</p><p><strong>Built by Tolu</strong>, for experienced men who have built things for decades and want the next chapter to count.</p><p><strong>Privacy.</strong> Your answers stay in your browser while you take the assessment; they are sent to us only if you ask for your report by email. Nothing is sold, nothing is shared. See our <a href="/privacy/">Privacy Policy</a>.</p><p><strong>Scoring.</strong> Your answers are scored by a fixed method, the same for everyone. The report shows where you are strongest, where the one gap sits, and why, in plain words.</p></section><hr class="rule" /><section class="intro-block" aria-labelledby="how-h">
         <h2 id="how-h">How it works</h2>
         <ol class="steps">
           <li><strong>Take the assessment.</strong> Fourteen questions, three minutes, no account and nothing to buy. Your answers are scored by a fixed method — the same method for every man — across what you have built, what you want next, and where you honestly stand with these tools.</li>
@@ -349,7 +349,7 @@
       <hr class="rule" />
 
       <!-- THE FOUR PROFILES — copy: LANDING_COPY.md -->
-      <section aria-labelledby="profiles-h">
+      <section class="intro-block" aria-labelledby="profiles-h">
         <h2 id="profiles-h">The four profiles</h2>
         <p>Every man's report begins with one of four profiles — patterns in how experience like yours tends to aim next. Each is an identity, not a diagnosis, and men recognise themselves in them quickly.</p>
         <div class="profile-list">
@@ -376,7 +376,7 @@
       <hr class="rule" />
 
       <!-- THE BRIEFING — copy: LANDING_COPY.md -->
-      <section aria-labelledby="briefing-h">
+      <section class="intro-block" aria-labelledby="briefing-h">
         <h2 id="briefing-h">The briefing</h2>
         <h3>The New Advantage: How Experienced Minds Can Thrive in the Age of AI</h3>
         <p>A briefing, written the way briefings used to be written: it assumes an intelligent reader and brings him something worth his attention.</p>
@@ -496,7 +496,7 @@
             <p>Your deposit is refundable in full, <strong>for any reason or no reason</strong>, at any time before the sprint starts and through the end of Week 1. One email is all it takes. Refunds are returned through Stripe to your original card within five business days. If the cohort does not run, every deposit is refunded in full automatically — you will not have to ask. After Week 1, the deposit forms part of the sprint price. That is the whole policy; there is no second page.</p>
           </div>
           <a class="btn" href="https://buy.stripe.com/4gMbJ0cuLgxnf0J386cEw00">Pay the $100 USD deposit — Stripe</a>
-          <p class="small">The deposit is $100 USD. Stripe may show the equivalent in your local currency at checkout; if you pay in USD with a card in another currency, your bank may convert the charge and add fees totaling around 4%, so the amount on your statement may be higher than the USD price shown. On your card statement and Stripe receipt, the charge appears under Adejuwonadvisory — that is the billing name for Second Act, so the charge is ours.</p>
+          <p class="small">The deposit is $100 USD. If Stripe offers a choice of currency at checkout, pay in USD to avoid its currency-conversion markup of around 4%; your bank will convert the USD charge at its own rate, so the amount on your statement may differ from the USD price shown. On your card statement and Stripe receipt, the charge appears under Adejuwonadvisory — that is the billing name for Second Act, so the charge is ours.</p>
           <p class="small" style="margin-top:0.9rem">Payments are processed securely by Stripe. Prices in USD.</p>
         </div>
       </section>
@@ -613,8 +613,8 @@
       <!-- FOOTER -->
       <footer>
         <nav aria-label="Legal">
-          <a href="#privacy">Privacy Policy</a>
-          <a href="#terms">Terms of Service</a>        <a href="/reads/">Reads</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>        <a href="/reads/">Reads</a>
           <a href="/#assessment">Take the assessment</a>
         </nav>
         <p>Payments are processed securely by Stripe under the billing name Adejuwonadvisory — that is Second Act's billing name, so a charge from Adejuwonadvisory is ours. Contact and refund requests: <a href="mailto:hello@startsecondact.com">hello@startsecondact.com</a> — answered in writing within one business day. Prices in USD.</p>
